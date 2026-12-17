@@ -3,13 +3,11 @@ package com.example.banking1.controller;
 
 import com.example.banking1.dto.AccountRequest;
 import com.example.banking1.dto.AccountResponse;
-import com.example.banking1.entity.Account;
 import com.example.banking1.service.AccountService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/accounts")
@@ -37,15 +35,15 @@ public class AccountController {
         return accountService.getAll();
     }
     @GetMapping("/{id}")
-    public Optional <Account> findById (@PathVariable Integer id) {
+    public AccountResponse findById(@PathVariable Integer id) {
 
         return accountService.getAccountById(id);
     }
 
     @PutMapping("/{id}")
-    public Account updateAccount(@PathVariable Integer id, Account account) {
+    public AccountResponse updateAccount(@PathVariable Integer id, @RequestBody AccountRequest request) {
 
-        return accountService.updateAccount(id, account);
+        return accountService.updatedAccount(id, request);
     }
     @DeleteMapping("/{id}")
     public String deleteAccount(@PathVariable Integer id) {
