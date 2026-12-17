@@ -18,5 +18,12 @@ public record AccountResponse(
         );
     }
 
+    public static AccountResponse fromEntity(Account account) {
+        return new AccountResponse(
+                account.getId(),
+                account.getAccountName(),
+                account.getBalance()
+        );
+    }
 }
 
